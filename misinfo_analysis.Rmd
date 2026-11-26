@@ -15,6 +15,8 @@ library(readr)
 library(ggplot2)
 library(knitr)
 
+options(scipen = 999)
+
 lul_d <- read_csv(
   '../data/life-under-lockdown-wave2-extract.csv',
   col_types = cols(
@@ -66,8 +68,10 @@ lul_d %>%
 
 ```
 
-# Hypothesis
-Gender is associated with mean number of misinformation beliefs.
+# Hypotheses
+H1 Gender is associated with mean number of misinformation beliefs.
+
+H2 Age is associated with number of misinformation beliefs.
 
 # Analysis
 ```{r}
@@ -93,4 +97,26 @@ lul_d %>%
 ```
 
 There were too few people who identified in another way for them to be included in the full analysis. Males had slightly more misinformation beliefs (M = 0.73, SD = 1.13) than females (M = 0.61, SD = 1.05), but this was not statistically significant, t(494.31) = 1.201, p = .230.
+
+```{r}
+lul_d %>%
+  ggplot(
+    aes(
+      x = age,
+      y = beliefs
+    )
+  ) +
+  geom_point()
+```
+
+```{r}
+lul_d %>%
+  cor.test(
+    formula = ~ beliefs + age,
+    method = 'pearson',
+    data = .
+  )
+```
+
+Age is negatively associated with number of misinformation beliefs, r(498) = -.24, p < .001, 95% CI [-.32, -.16].
 
